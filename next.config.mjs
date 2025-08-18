@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  distDir: 'out',
-  trailingSlash: true,
-  images: {
-    unoptimized: true
+  saída: 'exportar',
+  distDir: 'fora',
+  barra final: verdadeiro,
+  imagens: {
+    não otimizado: verdadeiro
   }
 }
 
-export default nextConfig
+exportar padrão nextConfig
