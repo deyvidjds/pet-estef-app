@@ -3,8 +3,23 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Navigation } from "@/components/navigation"
 import Link from "next/link"
 
+// TypeScript interfaces for better type safety
+interface ServiceHistoryItem {
+  id: number
+  petName: string
+  petBreed: string
+  service: string
+  date: string
+  time: string
+  price: number
+  duration: string
+  professional: string
+  rating: number
+  notes: string
+}
+
 // Mock data - in a real app this would come from a database
-const serviceHistory = [
+const serviceHistory: ServiceHistoryItem[] = [
   {
     id: 1,
     petName: "Rex",
@@ -59,15 +74,16 @@ const serviceHistory = [
   },
 ]
 
-const renderStars = (rating: number) => {
+// Explicit return type annotation
+const renderStars = (rating: number): string => {
   return "⭐".repeat(rating) + "☆".repeat(5 - rating)
 }
 
 export default function HistoricoPage() {
-  const totalSpent = serviceHistory.reduce((sum, service) => sum + service.price, 0)
-  const averageRating = serviceHistory.reduce((sum, service) => sum + service.rating, 0) / serviceHistory.length
+  const totalSpent: number = serviceHistory.reduce((sum, service) => sum + service.price, 0)
+  const averageRating: number = serviceHistory.reduce((sum, service) => sum + service.rating, 0) / serviceHistory.length
 
-  const uniquePets = Array.from(new Set(serviceHistory.map((service) => service.petName)))
+  const uniquePets: string[] = Array.from(new Set(serviceHistory.map((service) => service.petName)))
 
   return (
     <div className="min-h-screen bg-background">
@@ -155,48 +171,4 @@ export default function HistoricoPage() {
                     </div>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <p className="text-sm text-muted-foreground">Data e Horário</p>
-                      <p className="font-semibold">
-                        {new Date(service.date).toLocaleDateString("pt-BR")} às {service.time}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Profissional</p>
-                      <p className="font-semibold">{service.professional}</p>
-                    </div>
-                  </div>
-
-                  <div className="mb-4">
-                    <p className="text-sm text-muted-foreground mb-1">Avaliação</p>
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">{renderStars(service.rating)}</span>
-                      <span className="text-sm text-muted-foreground">({service.rating}/5)</span>
-                    </div>
-                  </div>
-
-                  {service.notes && (
-                    <div className="mb-4">
-                      <p className="text-sm text-muted-foreground mb-1">Observações</p>
-                      <p className="text-sm bg-muted p-3 rounded">{service.notes}</p>
-                    </div>
-                  )}
-
-                  <div className="flex gap-2">
-                    <Button size="sm" variant="outline" className="bg-transparent">
-                      Reagendar Serviço
-                    </Button>
-                    <Button size="sm" variant="outline" className="bg-transparent">
-                      Avaliar Novamente
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </main>
-    </div>
-  )
-}
+                  <div className="grid md:grid-cols-2 gap-4 mb-
